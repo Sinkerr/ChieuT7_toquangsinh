@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sản phẩm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Danh sách Sản phẩm</h1>
+        <button id="loadBtn" class="btn-load">Tải dữ liệu</button>
+        <div id="loadingSpinner" class="loading"></div>
+        <!-- Thêm ô tìm kiếm -->
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm sản phẩm..." oninput="filterProducts()">
+        
+        <!-- Thêm tùy chọn số lượng sản phẩm hiển thị trên mỗi trang -->
+        <label for="itemsPerPage">Số sản phẩm mỗi trang:</label>
+        <select id="itemsPerPage" class="items-per-page" onchange="updatePagination()">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+        </select>
+
+        <!-- Thêm điều hướng phân trang -->
+        <div id="pagination" class="pagination"></div>
+
+        <div class="table-wrapper">
+            <table id="productsTable" class="products-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>
+                            Tên sản phẩm
+                            <button class="sort-btn" onclick="sortProducts('title', 'asc')">⬆️</button>
+                            <button class="sort-btn" onclick="sortProducts('title', 'desc')">⬇️</button>
+                        </th>
+                        <th>
+                            Giá
+                            <button class="sort-btn" onclick="sortProducts('price', 'asc')">⬆️</button>
+                            <button class="sort-btn" onclick="sortProducts('price', 'desc')">⬇️</button>
+                        </th>
+                        <th>Mô tả</th>
+                        <th>Hình ảnh</th>
+                    </tr>
+                </thead>
+                <tbody id="productsBody">
+                    <!-- Dữ liệu sẽ được chèn vào đây -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
